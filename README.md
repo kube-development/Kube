@@ -91,3 +91,78 @@ flowchart TD
     H -->|"موجود و منطبق"| J["✅ تغییر وضعیت به خارج‌شده<br/>+ کسر موجودی + ثبت لاگ"]
     G --> K[("🗄️ پایگاه داده SQLite و داشبورد Live")]
     J --> K
+```
+
+</div>
+
+---
+
+## 📸 پیش‌نمایش رابط کاربری
+
+پس از تکمیل طراحی UI و پیاده‌سازی نسخه آلفا (پایان اسپرینت اول)، تصاویر واقعی محیط موبایل و دسکتاپ سامانه در این بخش قرار می‌گیرند.
+
+| نمای موبایل (اسکن OCR و ثبت سریع) | نمای دسکتاپ (موجودی لحظه‌ای و لاگ) |
+| ---: | ---: |
+| *(در حال توسعه — اسپرینت ۱)* | *(در حال توسعه — اسپرینت ۱)* |
+
+---
+
+## 📂 ساختار مخزن و فهرست مستندات
+
+تمامی مستندات مهندسی نرم‌افزار، بک‌لاگ‌ها، مصنوعات اسکرام و مدل‌های UML فصل سوم در پوشه `documentation/` سازمان‌دهی شده‌اند:
+
+<div dir="ltr" align="left">
+
+```text
+Kube/
+├── documentation/
+│   ├── 01-inception-and-research/
+│   │   ├── vision-mission-and-interview.md   # چشم‌انداز، ماموریت و خلاصه مصاحبه
+│   │   └── user-personas.md                  # پرسوناهای کاربری سامانه
+│   ├── 02-requirements-and-backlog/
+│   │   └── product-backlog.md                # بک‌لاگ محصول (US-01 تا US-11)
+│   ├── 03-scrum-and-sprints/
+│   │   ├── process-model-and-roles.md        # مدل فرآیند و نقش‌های اسکرام
+│   │   ├── definition-of-done.md             # معیار اتمام (DoD پنج‌گانه)
+│   │   ├── release-plan.md                   # نقشه انتشار نسخه‌ها
+│   │   └── sprint-1-backlog.md               # بک‌لاگ و تفکیک تسک‌های اسپرینت ۱
+│   └── 05-architecture-and-modeling/
+│       ├── README.md                         # فهرست مدل‌های طراحی فصل سوم
+│       └── pdfs/                             # ۶ سند رسمی UML (MOPS, MOSS, MOAS)
+├── backend/                                  # (در نوبت پیاده‌سازی — اسپرینت ۱)
+├── frontend/                                 # (در نوبت پیاده‌سازی — اسپرینت ۱)
+├── .gitignore
+└── README.md                                 # صفحه اصلی مخزن (همین فایل)
+```
+
+</div>
+
+### 🔗 دسترسی سریع به مستندات پروژه
+
+| فاز پروژه | مستندات |
+| ---: | ---: |
+| **فصل ۱: شناخت و پژوهش** | [چشم‌انداز، ماموریت و مصاحبه](./documentation/01-inception-and-research/vision-mission-and-interview.md) · [پرسوناهای کاربری](./documentation/01-inception-and-research/user-personas.md) |
+| **فصل ۲: نیازمندی‌ها و اسکرام** | [بک‌لاگ محصول](./documentation/02-requirements-and-backlog/product-backlog.md) · [نقش‌ها و فرآیند](./documentation/03-scrum-and-sprints/process-model-and-roles.md) · [معیار اتمام (DoD)](./documentation/03-scrum-and-sprints/definition-of-done.md) · [نقشه انتشار](./documentation/03-scrum-and-sprints/release-plan.md) · [بک‌لاگ اسپرینت ۱](./documentation/03-scrum-and-sprints/sprint-1-backlog.md) |
+| **فصل ۳: طراحی و مدل‌سازی UML** | [فهرست جامع فصل ۳ (Use Case، Activity، Class، Sequence، Component، Deployment)](./documentation/05-architecture-and-modeling/README.md) |
+
+---
+
+## 👥 تیم توسعه و شناسنامه دانشگاهی
+
+### اعضای تیم و نقش‌ها
+
+| عضو تیم | نقش‌های اسکرام و محصول | نقش‌های فنی و طراحی |
+| ---: | ---: | ---: |
+| **اشکان ارشدی** | مالک محصول (Product Owner) | توسعه‌دهنده بک‌اند (Backend Developer) و طراح فنی |
+| **پویا دهقانی** | اسکرام مستر (Scrum Master) | توسعه‌دهنده فرانت‌اند (Frontend Developer) و طراح UI/UX |
+
+### شناسنامه پروژه دانشگاهی
+
+| عنوان | جزئیات |
+| ---: | ---: |
+| **دانشگاه** | دانشگاه صنعتی شیراز (Shiraz University of Technology) |
+| **نام درس** | مهندسی نرم‌افزار |
+| **استاد درس** | دکتر علی سامانی‌پور |
+| **کارفرما** | آقای علی ارشدی (مدیر انبار لوازم خانگی) |
+
+</div>
