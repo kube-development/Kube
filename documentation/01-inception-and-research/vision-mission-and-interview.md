@@ -20,7 +20,7 @@
   <tbody>
     <tr>
       <td dir="rtl" align="right"><strong>دانشگاه</strong></td>
-      <td dir="rtl" align="right">&rlm;دانشگاه صنعتی شیراز <code>[محل قرارگیری لوگوی دانشگاه صنعتی شیراز]</code></td>
+      <td dir="rtl" align="right">&rlm;دانشگاه صنعتی شیراز (SUTECH)</td>
     </tr>
     <tr>
       <td dir="rtl" align="right"><strong>نام درس</strong></td>
