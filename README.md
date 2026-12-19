@@ -117,17 +117,24 @@ flowchart TD
 Kube/
 ├── documentation/
 │   ├── 01-inception-and-research/
-│   │   ├── vision-mission-and-interview.md   # چشم‌انداز، ماموریت و خلاصه مصاحبه
-│   │   └── user-personas.md                  # پرسوناهای کاربری سامانه
+│   │   ├── vision-mission-and-interview.md       # چشم‌انداز، ماموریت و خلاصه مصاحبه
+│   │   ├── user-personas.md                      # پرسوناهای کاربری (A03 مدیر، A04 انباردار)
+│   │   ├── scope-and-risk-management.md          # محدوده آلفا/بتا، تریاژ و ماتریس ریسک
+│   │   └── competitor-research.md                # تحلیل رقبا و روش سنتی موجود
 │   ├── 02-requirements-and-backlog/
-│   │   └── product-backlog.md                # بک‌لاگ محصول (US-01 تا US-11)
-│   └── 05-architecture-and-modeling/
-│       ├── README.md                         # فهرست مدل‌های طراحی فصل سوم
-│       └── pdfs/                             # ۶ سند رسمی UML (MOPS, MOSS, MOAS)
-├── backend/                                  # (در نوبت پیاده‌سازی — اسپرینت ۱)
-├── frontend/                                 # (در نوبت پیاده‌سازی — اسپرینت ۱)
+│   │   ├── product-backlog.md                    # بک‌لاگ محصول (US-01 تا US-11 با معیار INVEST)
+│   │   └── actors-and-use-cases.md               # کاتالوگ بازیگران (A01-A08) و مشخصات Use Case
+│   ├── 05-architecture-and-modeling/
+│   │   ├── README.md                             # فهرست مدل‌های طراحی و معماری
+│   │   ├── architecture-overview-and-adr.md      # معماری لایه‌ای بسته، SOLID/GoF، ۷ مغالطه و ADRها
+│   │   ├── database-and-api-contract.md          # اسکیمای SQLite WAL، قرارداد REST API و ماژول OCR
+│   │   └── pdfs/                                 # ۶ سند رسمی UML فصل سوم (MOPS, MOSS, MOAS)
+│   └── 06-verification-validation-and-ops/
+│       └── test-strategy-and-v-and-v.md          # استراتژی V&V و ماتریس تست‌های آلفا
+├── backend/                                      # (در نوبت پیاده‌سازی — اسپرینت ۱)
+├── frontend/                                     # (در نوبت پیاده‌سازی — اسپرینت ۱)
 ├── .gitignore
-└── README.md                                 # صفحه اصلی مخزن (همین فایل)
+└── README.md                                     # صفحه اصلی مخزن (همین فایل)
 ```
 
 </div>
@@ -135,10 +142,11 @@ Kube/
 ### 🔗 دسترسی سریع به مستندات پروژه
 
 | فاز پروژه | مستندات |
-| ---: | ---: |
-| **فصل ۱: شناخت و پژوهش** | [چشم‌انداز، ماموریت و مصاحبه](./documentation/01-inception-and-research/vision-mission-and-interview.md) · [پرسوناهای کاربری](./documentation/01-inception-and-research/user-personas.md) |
-| **فصل ۲: نیازمندی‌ها** | [بک‌لاگ محصول](./documentation/02-requirements-and-backlog/product-backlog.md) |
-| **فصل ۳: طراحی و مدل‌سازی UML** | [فهرست جامع فصل ۳ (Use Case، Activity، Class، Sequence، Component، Deployment)](./documentation/05-architecture-and-modeling/README.md) |
+| ---: | :--- |
+| **فاز ۱: شناخت و پژوهش** | [چشم‌انداز و مصاحبه](./documentation/01-inception-and-research/vision-mission-and-interview.md) · [پرسوناها](./documentation/01-inception-and-research/user-personas.md) · [محدوده و ریسک](./documentation/01-inception-and-research/scope-and-risk-management.md) · [تحلیل رقبا](./documentation/01-inception-and-research/competitor-research.md) |
+| **فاز ۲: نیازمندی‌ها و MOPS** | [بک‌لاگ محصول](./documentation/02-requirements-and-backlog/product-backlog.md) · [بازیگران و Use Caseها](./documentation/02-requirements-and-backlog/actors-and-use-cases.md) |
+| **فاز ۵: معماری و فصل ۳ (MOSS/MOAS)** | [فهرست معماری و PDFهای فصل ۳](./documentation/05-architecture-and-modeling/README.md) · [معماری لایه‌ای، ۷ مغالطه و ADR](./documentation/05-architecture-and-modeling/architecture-overview-and-adr.md) · [قرارداد DB و API](./documentation/05-architecture-and-modeling/database-and-api-contract.md) |
+| **فاز ۶: تست و اعتبارسنجی (V&V)** | [استراتژی تست و ماتریس V&V](./documentation/06-verification-validation-and-ops/test-strategy-and-v-and-v.md) |
 
 ---
 
