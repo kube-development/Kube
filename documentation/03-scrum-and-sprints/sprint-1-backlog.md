@@ -1,28 +1,45 @@
-# Sprint 1 Backlog — نسخه آلفا (Alpha Release)
+<div dir="rtl">
 
-- **هدف اسپرینت (Sprint Goal):** راه‌اندازی هسته عملیاتی انبارداری کیوب با معماری لایه‌ای بسته (احراز هویت RBAC، کاتالوگ، ورود و خروج با دو کد یکتا و پیش‌نیاز اسکن OCR).
-- **ظرفیت تیم (Velocity):** ۲۸ Story Points
-- **تیم:** اشکان (PO / Backend) — پویا (SM / Frontend)
-- **معیار اتمام:** تحقق کامل ۵ گیت Definition of Done (DoD)
+# 📌 بک‌لاگ و تفکیک تسک‌های اسپرینت اول (<span dir="ltr">Sprint 1 Backlog — Alpha</span>)
 
-## استوری‌های منتخب اسپرینت ۱
-| کد | عنوان استوری | مسئول اصلی | وضعیت |
-| :--- | :--- | :--- | :--- |
-| US-01 | احراز هویت JWT و کنترل دسترسی RBAC | اشکان / پویا | To Do |
-| US-02 | مدیریت کاتالوگ لوازم خانگی (CRUD) | اشکان / پویا | To Do |
-| US-03 | ثبت بارنامه و ورود کالا با دو کد یکتا | اشکان / پویا | To Do |
-| US-04 | ثبت حواله و خروج کالا با تطبیق کدها | اشکان / پویا | To Do |
-| US-06 | اسکن موبایلی و استخراج متن OCR با تایید دستی | پویا / اشکان | To Do |
+> **هدف اسپرینت (<span dir="ltr">Sprint Goal</span>):** راه‌اندازی هسته عملیاتی انبارداری کیوب با معماری لایه‌ای بسته (احراز هویت <span dir="ltr">JWT/RBAC</span>، کاتالوگ لوازم خانگی، ورود و خروج با دو کد یکتا، موجودی لحظه‌ای و پیش‌نیاز اسکن <span dir="ltr">OCR</span> با تایید دستی).  
+> **ظرفیت هدف (<span dir="ltr">Target Velocity</span>):** ۲۸ امتیاز (<span dir="ltr">Story Points</span>)  
+> **تیم:** اشکان ارشدی (<span dir="ltr">PO / Backend</span>) — پویا دهقانی (<span dir="ltr">SM / Frontend</span>)  
+> **معیار اتمام:** تحقق کامل ۵ دروازه <span dir="ltr">[Definition of Done](./definition-of-done.md)</span>  
+> **اسناد تفصیلی اسپرینت ۱:** [برنامه‌ریزی و معیارهای پذیرش](./sprint-01/sprint-planning.md) · [بورد ۵ ستونه و Velocity](./sprint-01/scrum-board-and-velocity.md) · [گزارش مراسم اسکرام](./sprint-01/ceremonies-log.md)
 
-## تفکیک تسک‌های فنی (Technical Tasks)
-### بک‌اند (اشکان)
-- [ ] راه‌اندازی اسکلت Express.js با معماری لایه‌ای بسته (`routes`, `controllers`, `services`, `repositories`, `middlewares`)
-- [ ] طراحی و ساخت جداول SQLite (`users`, `products`, `inventory_items`, `transactions`)
-- [ ] پیاده‌سازی زنجیره Middleware (`verifyJWT`، `authorizeRole`، `errorHandler`)
-- [ ] پیاده‌سازی تراکنش‌های اتمیک ورود و خروج با تضمین یکتایی `tracking_code` و `serial_number`
-- [ ] پیاده‌سازی الگوی Adapter برای اتصال به موتور `Tesseract.js` و Factory برای پارس سند
+---
 
-### فرانت‌اند (پویا)
-- [ ] پیاده‌سازی صفحه ورود و مدیریت نشست بر اساس نقش کاربر
-- [ ] طراحی فرم‌های کاتالوگ، ثبت ورود و ثبت خروج بر پایه شبکه ۸ پیکسلی و دسترس انگشت شست
-- [ ] اتصال به دوربین موبایل و پنجره بازبینی/تایید دستی خروجی OCR
+## ۱. استوری‌های منتخب اسپرینت ۱ (<span dir="ltr">v1.0-alpha</span>)
+
+| کد | نگاشت فصل ۳ | عنوان استوری | امتیاز | مسئول اصلی | وضعیت فعلی |
+| :--- | :---: | :--- | :---: | :--- | :--- |
+| **<span dir="ltr">US-01</span>** | <span dir="ltr"><code>F1</code></span> | احراز هویت <span dir="ltr">JWT</span> و کنترل دسترسی <span dir="ltr">RBAC</span> | ۳ | اشکان / پویا | <span dir="ltr">Sprint Backlog</span> |
+| **<span dir="ltr">US-02</span>** | <span dir="ltr"><code>F2</code></span> | مدیریت کاتالوگ لوازم خانگی (<span dir="ltr">CRUD</span>) | ۵ | اشکان / پویا | <span dir="ltr">Sprint Backlog</span> |
+| **<span dir="ltr">US-03</span>** | <span dir="ltr"><code>F3</code></span> | ثبت بارنامه و ورود کالا با دو کد یکتا | ۵ | اشکان / پویا | <span dir="ltr">Sprint Backlog</span> |
+| **<span dir="ltr">US-04</span>** | <span dir="ltr"><code>F4</code></span> | ثبت حواله و خروج کالا با تطبیق کدها | ۵ | اشکان / پویا | <span dir="ltr">Sprint Backlog</span> |
+| **<span dir="ltr">US-05</span>** | تکمیلی آلفا | موجودی لحظه‌ای، جستجو و صفحه‌بندی | ۵ | اشکان / پویا | <span dir="ltr">Sprint Backlog</span> |
+| **<span dir="ltr">US-06</span>** | <span dir="ltr"><code>F5</code></span> | اسکن موبایلی و استخراج متن <span dir="ltr">OCR</span> با تایید دستی | ۵ | پویا / اشکان | <span dir="ltr">Sprint Backlog</span> |
+
+---
+
+## ۲. تفکیک تسک‌های فنی (<span dir="ltr">Technical Tasks</span>)
+
+### الف) بک‌اند (مسئول: اشکان)
+- [ ] راه‌اندازی اسکلت `Express.js` با معماری لایه‌ای بسته (`routes`, `controllers`, `services`, `repositories`, `middlewares`) و پیکربندی `.env`
+- [ ] راه‌اندازی پایگاه‌داده `SQLite` در حالت `WAL` با فعال‌سازی `PRAGMA foreign_keys = ON` و جداول فصل ۳ (`users`, `categories`, `products`, `inbound_waybills`, `outbound_vouchers`, `inventory_items`, `transactions`) + سید اولیه مدیر (`admin`) و انباردار نمونه (`clerk`)
+- [ ] پیاده‌سازی زنجیره میان‌افزارها با الگوی `Chain of Responsibility` (`VerifyJwtMiddleware` → `AuthorizeRoleMiddleware` → `errorHandler`)
+- [ ] پیاده‌سازی کامل کاتالوگ کالا با `color` و `specs_json`، کنترل انحصاری `ADMIN` (`403`) و منع حذف کالای دارای موجودی/سابقه (`409`)
+- [ ] پیاده‌سازی تراکنش‌های اتمیک `POST /api/inbound` و `POST /api/outbound` با تضمین یکتایی هم‌زمان `tracking_code` و `serial_number` (`409`) و تطبیق آن‌ها در خروج (`400`/`404`/`409`)
+- [ ] پیاده‌سازی اندپوینت‌های `GET /api/inventory` و `GET /api/transactions` با جستجو، فیلتر نوع و صفحه‌بندی (`US-05`)
+- [ ] نگارش و اجرای تست‌های یکپارچه‌سازی خودکار تمام سناریوها (`200, 201, 400, 401, 403, 404, 409` و Rollback تراکنش)
+
+### ب) فرانت‌اند (مسئول: پویا)
+- [ ] راه‌اندازی ساختار <span dir="ltr">Mobile-First RTL</span> با توکن‌های طراحی [foundations-and-tokens.md](../04-ui-ux-and-design-system/design-system-wiki/foundations-and-tokens.md)، گرید ۸ نقطه‌ای، تم روشن/تیره و فونت‌های `Vazirmatn` و `JetBrains Mono`
+- [ ] پیاده‌سازی لایه ارتباطی API و مدیریت نشست مبتنی بر نقش (`ADMIN` vs `CLERK`) با رعایت ماشین وضعیت فرم‌ها (`Displaying → Entering → Locked → Submitting → Corrupt/Refreshed`)
+- [ ] پیاده‌سازی صفحه ورود، ناوبری دسترس انگشت شست (`Thumb Zone`)، صفحات کاتالوگ (محدود به مدیر)، ثبت بارنامه ورود و ثبت حواله خروج
+- [ ] پیاده‌سازی صفحه موجودی لحظه‌ای، جستجوی چندگانه، فیلتر و صفحه‌بندی (`US-05`) با داده‌های واقعی لوازم خانگی (بدون `Lorem Ipsum`)
+- [ ] پیاده‌سازی اسکن دوربین (`MediaDevices API`) و پردازش لبه `Tesseract.js` درون `Web Worker (WASM)` با الگوی `Adapter` (`TesseractOcrAdapter`) و `Factory Method` (`DocumentParserFactory`) + پنجره بازبینی و تایید دستی
+- [ ] اجرای <span dir="ltr">Design QA</span> روی صفحه موبایل (`390px`) و دسکتاپ (`1440px`) در هر دو تم
+
+</div>

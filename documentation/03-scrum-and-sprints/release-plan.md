@@ -1,44 +1,33 @@
 <div dir="rtl">
 
+# 🚀 برنامه انتشار محصول — کیوب (<span dir="ltr">Release Plan</span>)
 
+> **فاز مستندسازی:** فاز ۳ — مدیریت چابک و آرتیفکت‌های اسکرام  
+> **چارچوب برنامه‌ریزی:** تحویل افزایشی (<span dir="ltr">Incremental Release</span>) و بازبینی <span dir="ltr">Vision & Mission</span> پیش از آغاز هر اسپرینت  
+> **نسخه هدف:** نقشه جامع تحویل **نسخه آلفا (<span dir="ltr">v1.0-alpha</span>)** و **نسخه بتا (<span dir="ltr">v1.0-beta</span>)**
 
-\# 🚀 برنامه انتشار محصول — کیوب (<span dir="ltr">Release Plan</span>)
+---
 
+## ۱. نقشه راه انتشار نسخه‌ها (<span dir="ltr">Release Roadmap</span>)
 
+پروژه **کیوب** در دو چرخه انتشار هدفمند (اسپرینت ۱۰ روزه برای آلفا و اسپرینت ۱۰ روزه برای بتا) تحویل داده می‌شود تا ابتدا هسته عملیاتی بدون خطای انبارداری (<span dir="ltr">MVP</span>) در اختیار کارفرما قرار گیرد و سپس امکانات مدیریتی و تحلیلی افزوده شود:
 
-> \*\*فاز مستندسازی:\*\* فاز ۳ — مدیریت چابک و آرتیفکت‌های اسکرام\\
+| نسخه انتشار | مدت زمان | محدوده استوری‌ها | هدف کلان و خروجی قابل تحویل (<span dir="ltr">Increment</span>) | معیار خروج نسخه (<span dir="ltr">Exit Criteria</span>) |
+| :--- | :---: | :--- | :--- | :--- |
+| **نسخه آلفا (<span dir="ltr">v1.0-alpha</span>)**<br>اسپرینت ۱ | ۱۰ روز | **۶ استوری** (<span dir="ltr"><code>US-01</code></span> تا <span dir="ltr"><code>US-06</code></span>)<br>**۲۸ امتیاز** | • سامانه عملیاتی با معماری لایه‌ای بسته (<span dir="ltr">Closed Layered</span>)<br>• احراز هویت <span dir="ltr">JWT</span> و تفکیک نقش <span dir="ltr">RBAC</span> (<span dir="ltr">Admin / Clerk</span>)<br>• کاتالوگ لوازم خانگی + ثبت ورود و خروج با دو کد یکتا (<span dir="ltr"><code>tracking_code</code></span> و <span dir="ltr"><code>serial_number</code></span>)<br>• موجودی لحظه‌ای، جستجو و صفحه‌بندی (<span dir="ltr"><code>US-05</code></span>)<br>• اسکن موبایلی و <span dir="ltr">OCR</span> سمت کلاینت (<span dir="ltr"><code>Tesseract.js Web Worker</code></span>) با تایید دستی | پاس شدن ۱۰۰٪ معیارهای پذیرش آلفا، تحقق کامل ۵ گیت <span dir="ltr">DoD</span>، پاس شدن تست‌های خودکار و اجرای موفق <span dir="ltr">Sprint 1 Demo</span> با کارفرما |
+| **نسخه بتا (<span dir="ltr">v1.0-beta</span>)**<br>اسپرینت ۲ | ۱۰ روز | **۵ استوری** (<span dir="ltr"><code>US-07</code></span> تا <span dir="ltr"><code>US-11</code></span>)<br>**۲۳ امتیاز** *(برآورد اولیه)* | • پنل گرافیکی مدیریت کاربران و سطوح دسترسی (<span dir="ltr">US-07</span>)<br>• تعریف حداقل موجودی و هشدار کاهش موجودی (<span dir="ltr">US-08</span>)<br>• گزارش‌گیری بازه‌ای و خروجی اکسل (<span dir="ltr">US-09</span>)<br>• بایگانی دائمی تصاویر بارنامه و حواله (<span dir="ltr">US-10</span>)<br>• داشبورد تحلیلی زنده (<span dir="ltr">US-11</span>) | اعمال کامل بازخوردهای دموی آلفا، تکمیل مدل‌های <span dir="ltr">Beta</span>، پاس شدن تست‌های رگرسیون و پذیرش، تحویل راهنمای کاربر (<span dir="ltr">User Manual</span>) و تایید نهایی کارفرما |
 
-> \*\*نسخه هدف:\*\* نقشه جامع تحویل \*\*نسخه آلفا (اسپرینت ۱)\*\* و \*\*نسخه بتا (اسپرینت ۲)\*\*
+> **توضیح هم‌ترازی با فصل سوم (<span dir="ltr">UML</span>):** در اسناد فصل سوم، ۵ قابلیت اصلی سامانه (`F1` تا `F5` متناظر با `US-01`, `US-02`, `US-03`, `US-04`, `US-06`) مدل‌سازی شده‌اند؛ استوری `US-05` (موجودی لحظه‌ای، جستجو و صفحه‌بندی) نیز به‌عنوان قابلیت تکمیلی و ضروری پنل عملیاتی در همین نسخه آلفا پیاده‌سازی و تحویل می‌گردد.
 
+---
 
+## ۲. نقاط عطف کلیدی اسپرینت اول (<span dir="ltr">Alpha Milestones</span>)
 
-\---
-
-
-
-\## ۱. نقشه راه انتشار نسخه‌ها (<span dir="ltr">Release Roadmap</span>)
-
-
-
-پروژه \*\*کیوب\*\* در دو چرخه انتشار هدفمند تحویل داده می‌شود تا ابتدا هسته عملیاتی بدون خطای انبارداری (<span dir="ltr">MVP</span>) در اختیار کارفرما قرار گیرد و سپس امکانات مدیریتی و تحلیلی به آن افزوده شود:
-
-
-
-<table dir="rtl" width="100%"> <thead> <tr> <th dir="rtl" align="right" style="text-align: right;" width="18%">نسخه انتشار</th> <th dir="rtl" align="right" style="text-align: right;" width="12%">مدت زمان</th> <th dir="rtl" align="right" style="text-align: right;" width="16%">محدوده استوری‌ها</th> <th dir="rtl" align="right" style="text-align: right;" width="34%">هدف کلان و خروجی قابل تحویل (<span dir="ltr">Increment</span>)</th> <th dir="rtl" align="right" style="text-align: right;" width="20%">معیار خروج نسخه (<span dir="ltr">Exit Criteria</span>)</th> </tr> </thead> <tbody> <tr> <td dir="rtl" align="right"><strong>نسخه آلفا (<span dir="ltr">v1.0-alpha</span>)<br>اسپرینت اول</strong></td> <td dir="rtl" align="right">۱۰ روز</td> <td dir="rtl" align="right">‏۶ استوری<br>(<span dir="ltr"><code>US-01</code></span> تا <span dir="ltr"><code>US-06</code></span>)<br>۲۸ امتیاز</td> <td dir="rtl" align="right">‏• سامانه عملیاتی احراز هویت <span dir="ltr">JWT</span> و <span dir="ltr">RBAC</span><br>‏• کاتالوگ لوازم خانگی + ثبت ورود و خروج با دو کد یکتا<br>‏• موجودی لحظه‌ای، جستجو و صفحه‌بندی<br>‏• اسکن موبایلی کدها و <span dir="ltr">OCR</span> رایگان با بازبینی دستی</td> <td dir="rtl" align="right">‏پاس شدن ۱۰۰٪ تست‌های پذیرش آلفا، تایید <span dir="ltr">DoD</span> و اجرای موفق دمو با کارفرما</td> </tr> <tr> <td dir="rtl" align="right"><strong>نسخه بتا (<span dir="ltr">v1.0-beta</span>)<br>اسپرینت دوم</strong></td> <td dir="rtl" align="right">۱۰ روز</td> <td dir="rtl" align="right">‏۵ استوری<br>(<span dir="ltr"><code>US-07</code></span> تا <span dir="ltr"><code>US-11</code></span>)</td> <td dir="rtl" align="right">‏• پنل گرافیکی مدیریت کاربران و سطوح دسترسی<br>‏• هشدار هوشمند کاهش موجودی<br>‏• گزارش‌گیری بازه‌ای و خروجی اکسل<br>‏• بایگانی دائمی تصاویر اسناد و داشبورد تحلیلی زنده</td> <td dir="rtl" align="right">‏اعمال بازخوردهای آلفا، استقرار نهایی، تحویل دفترچه راهنما و تایید نهایی کارفرما</td> </tr> </tbody> </table>
-
-
-
-\---
-
-
-
-\## ۲. نقاط عطف کلیدی اسپرینت اول (<span dir="ltr">Alpha Milestones</span>)
-
-
-
-<table dir="rtl" width="100%"> <thead> <tr> <th dir="rtl" align="right" style="text-align: right;" width="16%">بازه زمانی</th> <th dir="rtl" align="right" style="text-align: right;" width="26%">نقطه عطف (<span dir="ltr">Milestone</span>)</th> <th dir="rtl" align="right" style="text-align: right;" width="58%">خروجی‌های مورد انتظار</th> </tr> </thead> <tbody> <tr> <td dir="rtl" align="right"><strong>روز ۱ تا ۲</strong></td> <td dir="rtl" align="right">تثبیت مستندات، معماری و دیزاین سیستم</td> <td dir="rtl" align="right">‏تکمیل <span dir="ltr"><code>UI-01</code></span> و <span dir="ltr"><code>UI-02</code></span> در فیگما، نهایی‌سازی قرارداد <span dir="ltr">API</span> و اسکیمای دیتابیس، و راه‌اندازی مخزن بک‌اند/فرانت‌اند</td> </tr> <tr> <td dir="rtl" align="right"><strong>روز ۳ تا ۵</strong></td> <td dir="rtl" align="right">وایرفریم، طراحی <span dir="ltr">Hi-Fi</span> و هسته بک‌اند</td> <td dir="rtl" align="right">‏تکمیل <span dir="ltr"><code>UI-03</code></span> تا <span dir="ltr"><code>UI-05</code></span> و پروتوتایپ فیگما + پیاده‌سازی <span dir="ltr"><code>US-01</code></span> تا <span dir="ltr"><code>US-03</code></span> در بک‌اند</td> </tr> <tr> <td dir="rtl" align="right"><strong>روز ۶ تا ۸</strong></td> <td dir="rtl" align="right">یکپارچه‌سازی فرانت‌اند، اسکنر و <span dir="ltr">OCR</span></td> <td dir="rtl" align="right">‏پیاده‌سازی <span dir="ltr"><code>US-04</code></span> تا <span dir="ltr"><code>US-06</code></span>، اتصال کامل فرانت‌اند به <span dir="ltr">API</span> و تست اسکن دوربین/<span dir="ltr">Tesseract.js</span></td> </tr> <tr> <td dir="rtl" align="right"><strong>روز ۹ تا ۱۰</strong></td> <td dir="rtl" align="right">تست پذیرش، <span dir="ltr">QA</span> و دمو نسخه آلفا</td> <td dir="rtl" align="right">‏اجرای چک‌لیست تست‌ها، <span dir="ltr">UI QA</span> روی موبایل واقعی، ثبت <span dir="ltr">Burndown/Velocity</span>، جلسه دمو و <span dir="ltr">Retrospective</span></td> </tr> </tbody> </table>
-
-
+| بازه زمانی | نقطه عطف (<span dir="ltr">Milestone</span>) | خروجی‌های مورد انتظار |
+| :--- | :--- | :--- |
+| **روز ۱ تا ۲** | تثبیت مستندات، طراحی فصل ۳ و دیزاین سیستم | تکمیل بک‌لاگ، مدل‌های `MOPS / MOSS / MOAS`، قرارداد دقیق دیتابیس و API، و تثبیت دیزاین سیستم (`UI-01` / `UI-02`) |
+| **روز ۳ تا ۵** | پیاده‌سازی هسته لایه‌ای بک‌اند و وایرفریم/فلوهای UI | راه‌اندازی اسکلت لایه‌ای بسته بک‌اند (`US-01` تا `US-03` + `US-05`) و تثبیت فلوها و کامپوننت‌های `Atomic Design` فرانت‌اند |
+| **روز ۶ تا ۸** | تکمیل عملیات خروج، جستجو، اسکنر دوربین و <span dir="ltr">OCR</span> | پیاده‌سازی `US-04` و `US-06` (`TesseractOcrAdapter` + `DocumentParserFactory` در `Web Worker`) و اتصال کامل فرانت‌اند <span dir="ltr">Mobile-First RTL</span> به API |
+| **روز ۹ تا ۱۰** | <span dir="ltr">Verification & Validation</span>، <span dir="ltr">Mobile QA</span> و دمو آلفا | اجرای تست‌های یکپارچه‌سازی و امنیتی، <span dir="ltr">Design QA</span> روی موبایل واقعی، به‌روزرسانی <span dir="ltr">Burndown/Velocity</span>، جلسه <span dir="ltr">Sprint Demo</span> و <span dir="ltr">Retrospective</span> |
 
 </div>
-
