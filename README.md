@@ -109,7 +109,7 @@ flowchart TD
 
 ## 📂 ساختار مخزن و فهرست مستندات
 
-تمامی مستندات مهندسی نرم‌افزار، بک‌لاگ‌ها و مدل‌های UML فصل سوم در پوشه `documentation/` سازمان‌دهی شده‌اند:
+تمامی مستندات مهندسی نرم‌افزار، بک‌لاگ‌ها، مصنوعات اسکرام و مدل‌های UML فصل سوم در پوشه `documentation/` سازمان‌دهی شده‌اند:
 
 <div dir="ltr" align="left">
 
@@ -124,6 +124,20 @@ Kube/
 │   ├── 02-requirements-and-backlog/
 │   │   ├── product-backlog.md                    # بک‌لاگ محصول (US-01 تا US-11 با معیار INVEST)
 │   │   └── actors-and-use-cases.md               # کاتالوگ بازیگران (A01-A08) و مشخصات Use Case
+│   ├── 03-scrum-and-sprints/
+│   │   ├── process-model-and-roles.md            # مدل فرآیند، خط تولید نرم‌افزار و نقش‌ها
+│   │   ├── definition-of-done.md                 # معیار اتمام (چهارچوب استاندارد DoD و ۵ گیت کیوب)
+│   │   ├── release-plan.md                       # نقشه انتشار آلفا (v1.0-alpha) و بتا (v1.0-beta)
+│   │   ├── sprint-1-backlog.md                   # خلاصه بک‌لاگ و تسک‌های فنی اسپرینت ۱
+│   │   └── sprint-01/
+│   │       ├── sprint-planning.md                # معیارهای پذیرش (Given/When/Then) اسپرینت ۱
+│   │       ├── scrum-board-and-velocity.md       # بورد ۵ ستونه، Velocity و Burndown
+│   │       └── ceremonies-log.md                 # گزارش Daily Standup، Demo و Retrospective
+│   ├── 04-ui-ux-and-design-system/
+│   │   ├── design-system-wiki/
+│   │   │   └── foundations-and-tokens.md         # توکن‌های رنگ، تایپوگرافی، گرید ۸ نقطه‌ای و سایه‌ها
+│   │   ├── user-flows.md                         # جریان طلایی و مسیرهای فرعی کاربر
+│   │   └── ui-architecture-and-components.md     # Atomic Design، Thumb Zones و چک‌لیست Mobile QA
 │   ├── 05-architecture-and-modeling/
 │   │   ├── README.md                             # فهرست مدل‌های طراحی و معماری
 │   │   ├── architecture-overview-and-adr.md      # معماری لایه‌ای بسته، SOLID/GoF، ۷ مغالطه و ADRها
@@ -145,6 +159,8 @@ Kube/
 | ---: | :--- |
 | **فاز ۱: شناخت و پژوهش** | [چشم‌انداز و مصاحبه](./documentation/01-inception-and-research/vision-mission-and-interview.md) · [پرسوناها](./documentation/01-inception-and-research/user-personas.md) · [محدوده و ریسک](./documentation/01-inception-and-research/scope-and-risk-management.md) · [تحلیل رقبا](./documentation/01-inception-and-research/competitor-research.md) |
 | **فاز ۲: نیازمندی‌ها و MOPS** | [بک‌لاگ محصول](./documentation/02-requirements-and-backlog/product-backlog.md) · [بازیگران و Use Caseها](./documentation/02-requirements-and-backlog/actors-and-use-cases.md) |
+| **فاز ۳: اسکرام و اسپرینت ۱** | [فرآیند و نقش‌ها](./documentation/03-scrum-and-sprints/process-model-and-roles.md) · [معیار اتمام (DoD)](./documentation/03-scrum-and-sprints/definition-of-done.md) · [نقشه انتشار](./documentation/03-scrum-and-sprints/release-plan.md) · [بک‌لاگ اسپرینت ۱](./documentation/03-scrum-and-sprints/sprint-1-backlog.md) · [برنامه‌ریزی و AC](./documentation/03-scrum-and-sprints/sprint-01/sprint-planning.md) · [بورد و Velocity](./documentation/03-scrum-and-sprints/sprint-01/scrum-board-and-velocity.md) · [مراسم اسپرینت](./documentation/03-scrum-and-sprints/sprint-01/ceremonies-log.md) |
+| **فاز ۴: دیزاین سیستم و UI/UX** | [توکن‌های دیزاین سیستم](./documentation/04-ui-ux-and-design-system/design-system-wiki/foundations-and-tokens.md) · [جریان‌های کاربری](./documentation/04-ui-ux-and-design-system/user-flows.md) · [کامپوننت‌ها و Mobile QA](./documentation/04-ui-ux-and-design-system/ui-architecture-and-components.md) |
 | **فاز ۵: معماری و فصل ۳ (MOSS/MOAS)** | [فهرست معماری و PDFهای فصل ۳](./documentation/05-architecture-and-modeling/README.md) · [معماری لایه‌ای، ۷ مغالطه و ADR](./documentation/05-architecture-and-modeling/architecture-overview-and-adr.md) · [قرارداد DB و API](./documentation/05-architecture-and-modeling/database-and-api-contract.md) |
 | **فاز ۶: تست و اعتبارسنجی (V&V)** | [استراتژی تست و ماتریس V&V](./documentation/06-verification-validation-and-ops/test-strategy-and-v-and-v.md) |
 
