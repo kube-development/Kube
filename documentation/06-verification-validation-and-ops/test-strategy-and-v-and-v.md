@@ -20,19 +20,19 @@
 
 | شناسه | استوری / قابلیت | سناریوی تست و پیش‌شرط | نتیجه مورد انتظار (<span dir="ltr">Expected Result</span>) | وضعیت |
 | :--- | :--- | :--- | :--- | :---: |
-| **<span dir="ltr">TC-01</span>** | `US-01` (`F1`) | ورود مدیر (`admin`) و انباردار (`clerk`) با رمز معتبر در `/api/auth/login` | پاسخ `200 OK` همراه با `JWT` و نقش صحیح (`ADMIN` / `CLERK`) | ⬜ |
-| **<span dir="ltr">TC-02</span>** | `US-01` (`F1`) | ارسال رمز اشتباه یا درخواست بدون توکن | `401 Unauthorized` برای رمز اشتباه یا توکن ناموجود/نامعتبر | ⬜ |
-| **<span dir="ltr">TC-03</span>** | `US-01` (`F1`) | تلاش کاربر با نقش `CLERK` برای `POST/PUT/DELETE /api/products` | مسدودیت در `AuthorizeRoleMiddleware` و پاسخ **`403 Forbidden`** | ⬜ |
-| **<span dir="ltr">TC-04</span>** | `US-02` (`F2`) | ثبت کالای لوازم خانگی با `color` و `category_id` توسط `ADMIN` | پاسخ `201 Created` و نمایش در لیست کاتالوگ | ⬜ |
-| **<span dir="ltr">TC-05</span>** | `US-02` (`F2`) | ثبت کالای تکراری با `(brand, model, color)` یکسان | پاسخ **`409 Conflict`** | ⬜ |
-| **<span dir="ltr">TC-06</span>** | `US-02` (`F2`) | تلاش برای حذف کالای دارای قلم `inventory_items` یا سابقه تراکنش | جلوگیری از حذف و پاسخ **`409 Conflict`** | ⬜ |
-| **<span dir="ltr">TC-07</span>** | `US-03` (`F3`) | ثبت بارنامه ورود در `POST /api/inbound` با `tracking_code` و `serial_number` یکتا | پاسخ `201 Created`، وضعیت `IN_STOCK`، افزایش ۱ واحدی `stock_count` و ثبت لاگ `INBOUND` | ⬜ |
-| **<span dir="ltr">TC-08</span>** | `US-03` (`F3`) | ثبت ورود با `tracking_code` تکراری یا `serial_number` تکراری | Rollback کامل، عدم تغییر موجودی و پاسخ **`409 Conflict`** با `duplicateField` | ⬜ |
-| **<span dir="ltr">TC-09</span>** | `US-03` (`F3`) | ثبت ورود با `product_id` ناموجود | پاسخ `404 Not Found` | ⬜ |
-| **<span dir="ltr">TC-10</span>** | `US-04` (`F4`) | ثبت حواله خروج در `POST /api/outbound` برای قلم `IN_STOCK` با کد منطبق | پاسخ `200 OK`، تغییر وضعیت به `DISPATCHED`، کاهش ۱ واحدی `stock_count` و ثبت لاگ `OUTBOUND` | ⬜ |
-| **<span dir="ltr">TC-11</span>** | `US-04` (`F4`) | ارسال `tracking_code` و `serial_number` متعلق به دو کالای متفاوت در خروج | پاسخ **`400 Bad Request`** («عدم تطابق شماره سریال و کد رهگیری») بدون تغییر موجودی | ⬜ |
-| **<span dir="ltr">TC-12</span>** | `US-04` (`F4`) | تلاش برای خروج مجدد قلم `DISPATCHED` یا کد ناموجود | به ترتیب **`409 Conflict`** (خروج قبلی) و **`404 Not Found`** (ناموجود) | ⬜ |
-| **<span dir="ltr">TC-13</span>** | `US-05` | دریافت `GET /api/inventory` و `GET /api/transactions` با `search`، `type` و `page/limit` | پاسخ `200 OK` با شمارش دقیق `IN_STOCK` و متادیتای صفحه‌بندی | ⬜ |
+| **<span dir="ltr">TC-01</span>** | `US-01` (`F1`) | ورود مدیر (`admin`) و انباردار (`clerk`) با رمز معتبر در `/api/auth/login` | پاسخ `200 OK` همراه با `JWT` و نقش صحیح (`ADMIN` / `CLERK`) | ✅ (Backend) |
+| **<span dir="ltr">TC-02</span>** | `US-01` (`F1`) | ارسال رمز اشتباه یا درخواست بدون توکن | `401 Unauthorized` برای رمز اشتباه یا توکن ناموجود/نامعتبر | ✅ (Backend) |
+| **<span dir="ltr">TC-03</span>** | `US-01` (`F1`) | تلاش کاربر با نقش `CLERK` برای `POST/PUT/DELETE /api/products` | مسدودیت در `AuthorizeRoleMiddleware` و پاسخ **`403 Forbidden`** | ✅ (Backend) |
+| **<span dir="ltr">TC-04</span>** | `US-02` (`F2`) | ثبت کالای لوازم خانگی با `color` و `category_id` توسط `ADMIN` | پاسخ `201 Created` و نمایش در لیست کاتالوگ | ✅ (Backend) |
+| **<span dir="ltr">TC-05</span>** | `US-02` (`F2`) | ثبت کالای تکراری با `(brand, model, color)` یکسان | پاسخ **`409 Conflict`** | ✅ (Backend) |
+| **<span dir="ltr">TC-06</span>** | `US-02` (`F2`) | تلاش برای حذف کالای دارای قلم `inventory_items` یا سابقه تراکنش | جلوگیری از حذف و پاسخ **`409 Conflict`** | ✅ (Backend) |
+| **<span dir="ltr">TC-07</span>** | `US-03` (`F3`) | ثبت بارنامه ورود در `POST /api/inbound` با `tracking_code` و `serial_number` یکتا | پاسخ `201 Created`، وضعیت `IN_STOCK`، افزایش ۱ واحدی `stock_count` و ثبت لاگ `INBOUND` | ✅ (Backend) |
+| **<span dir="ltr">TC-08</span>** | `US-03` (`F3`) | ثبت ورود با `tracking_code` تکراری یا `serial_number` تکراری | Rollback کامل، عدم تغییر موجودی و پاسخ **`409 Conflict`** با `duplicateField` | ✅ (Backend) |
+| **<span dir="ltr">TC-09</span>** | `US-03` (`F3`) | ثبت ورود با `product_id` ناموجود | پاسخ `404 Not Found` | ✅ (Backend) |
+| **<span dir="ltr">TC-10</span>** | `US-04` (`F4`) | ثبت حواله خروج در `POST /api/outbound` برای قلم `IN_STOCK` با کد منطبق | پاسخ `200 OK`، تغییر وضعیت به `DISPATCHED`، کاهش ۱ واحدی `stock_count` و ثبت لاگ `OUTBOUND` | ✅ (Backend) |
+| **<span dir="ltr">TC-11</span>** | `US-04` (`F4`) | ارسال `tracking_code` و `serial_number` متعلق به دو کالای متفاوت در خروج | پاسخ **`400 Bad Request`** («عدم تطابق شماره سریال و کد رهگیری») بدون تغییر موجودی | ✅ (Backend) |
+| **<span dir="ltr">TC-12</span>** | `US-04` (`F4`) | تلاش برای خروج مجدد قلم `DISPATCHED` یا کد ناموجود | به ترتیب **`409 Conflict`** (خروج قبلی) و **`404 Not Found`** (ناموجود) | ✅ (Backend) |
+| **<span dir="ltr">TC-13</span>** | `US-05` | دریافت `GET /api/inventory` و `GET /api/transactions` با `search`، `type` و `page/limit` | پاسخ `200 OK` با شمارش دقیق `IN_STOCK` و متادیتای صفحه‌بندی | ✅ (Backend) |
 | **<span dir="ltr">TC-14</span>** | `US-06` (`F5`) | اسکن تصویر نمونه بارنامه/حواله با `TesseractOcrAdapter` + `DocumentParserFactory` | استخراج در `Web Worker`، تبدیل ارقام فارسی به انگلیسی و نمایش در `Review Modal` بدون ارسال عکس به سرور | ⬜ |
 | **<span dir="ltr">TC-15</span>** | `US-06` (`F5`) | رد مجوز دوربین یا تصویر تار/ناخوانا | پیام راهنما و بازگشت امن به فرم دستی بدون قفل شدن رابط کاربری | ⬜ |
 | **<span dir="ltr">TC-16</span>** | `Design QA` | بررسی ریسپانسیو (`390px` و `1440px`)، تم روشن/تیره، `WCAG AA` و نبود `#000000` | عبور از تمام معیارهای دروازه ۳ و ۴ `Definition of Done` | ⬜ |

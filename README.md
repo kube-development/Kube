@@ -131,7 +131,7 @@ Kube/
 │   │   └── pdfs/                                 # ۶ سند رسمی UML فصل سوم (MOPS, MOSS, MOAS)
 │   └── 06-verification-validation-and-ops/
 │       └── test-strategy-and-v-and-v.md          # استراتژی V&V و ماتریس تست‌های آلفا
-├── backend/                                      # (در نوبت پیاده‌سازی — اسپرینت ۱)
+├── backend/                                      # هسته لایه‌ای بسته Express + SQLite WAL (تست‌شده)
 ├── frontend/                                     # (در نوبت پیاده‌سازی — اسپرینت ۱)
 ├── .gitignore
 └── README.md                                     # صفحه اصلی مخزن (همین فایل)
