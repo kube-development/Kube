@@ -1,0 +1,71 @@
+:root,
+[data-theme='light'] {
+  /* 60/30/10 Clean Logistics — Light Mode */
+  --bg-page: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #F1F5F9;
+  --border-default: #CBD5E1;
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+
+  --brand-primary: #1D4ED8;
+  --brand-primary-hover: #1E40AF;
+  --brand-on-primary: #FFFFFF;
+  --brand-accent: #1D4ED8;
+  --brand-soft: #EFF6FF;
+
+  /* Semantic Status Colors (Green = Inbound, Orange = Outbound, Red = Error) */
+  --status-success-text: #15803D;
+  --status-success-bg: #DCFCE7;
+  --status-warning-text: #B45309;
+  --status-warning-bg: #FEF3C7;
+  --status-error-text: #B91C1C;
+  --status-error-bg: #FEE2E2;
+
+  /* Outer Shadow Only (No Pure Black, No Inner Shadow) */
+  --shadow-card: 0 4px 12px rgba(30, 41, 59, 0.08);
+  --focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.22);
+  --error-ring: 0 0 0 3px rgba(185, 28, 28, 0.18);
+
+  /* 8-Point Grid & Radii */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --touch-target: 48px; /* >= 44px and multiple of 8px */
+
+  /* Typography — ONLY 2 Approved Fonts */
+  --font-sans: 'Vazirmatn', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme='dark'] {
+  /* 60/30/10 Clean Logistics — Dark Mode (No Pure Black) */
+  --bg-page: #151921;
+  --bg-card: #1E2430;
+  --bg-secondary: #262E3D;
+  --border-default: #334155;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+
+  --brand-primary: #2563EB;
+  --brand-primary-hover: #1D4ED8;
+  --brand-on-primary: #FFFFFF;
+  --brand-accent: #60A5FA;
+  --brand-soft: rgba(37, 99, 235, 0.18);
+
+  --status-success-text: #4ADE80;
+  --status-success-bg: #143322;
+  --status-warning-text: #FBBF24;
+  --status-warning-bg: #362812;
+  --status-error-text: #F87171;
+  --status-error-bg: #3B1A1E;
+
+  --shadow-card: 0 4px 16px rgba(10, 14, 22, 0.45);
+  --focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.28);
+  --error-ring: 0 0 0 3px rgba(248, 113, 113, 0.24);
+}
