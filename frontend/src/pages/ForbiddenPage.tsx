@@ -6,7 +6,7 @@ export function ForbiddenPage() {
   const navigate = useNavigate();
 
   return (
-    <section className="kube-card kube-forbidden-card">
+    <section className="kube-card kube-forbidden-card" role="alert">
       <div className="kube-forbidden-card__header">
         <ShieldAlert size={24} />
         <h2 className="kube-card__title">خطای ۴۰۳ — دسترسی غیرمجاز</h2>

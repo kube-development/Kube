@@ -3,6 +3,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { WarehouseAppShell } from './components/templates/WarehouseAppShell';
+import { CatalogAdminPage } from './pages/CatalogAdminPage';
 import { LoginPage } from './pages/LoginPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
@@ -68,11 +69,7 @@ export function App() {
                 path="catalog"
                 element={
                   <ProtectedRoute allowedRoles={['admin']}>
-                    <PlaceholderPage
-                      title="مدیریت کاتالوگ کالاها (مخصوص مدیر)"
-                      storyCode="US-02"
-                      description="مدیریت اقلام لوازم خانگی (افزودن، ویرایش و حذف) در تسک US-02 به /api/products متصل می‌شود."
-                    />
+                    <CatalogAdminPage />
                   </ProtectedRoute>
                 }
               />
