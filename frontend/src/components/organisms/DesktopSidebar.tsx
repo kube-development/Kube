@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { ArrowDownToLine, ArrowUpFromLine, Box, Clock, LayoutGrid, LogOut, Package } from 'lucide-react';
 import { NAV_ITEMS } from '../../config/navigation';
 import type { NavIconName } from '../../config/navigation';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
 import { Badge } from '../atoms/Badge';
 import { Button } from '../atoms/Button';
 
@@ -30,7 +30,7 @@ export function DesktopSidebar() {
             <Box size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '20px', fontWeight: 700 }}>
+            <div className="kube-sidebar__brand-title">
               کیوب | <span className="mono-ltr">Kube</span>
             </div>
             <div className="kube-header__subtitle">انبار لوازم خانگی</div>
@@ -57,9 +57,9 @@ export function DesktopSidebar() {
         </nav>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', paddingTop: '16px', borderTop: '1px solid var(--border-default)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontSize: '14px', fontWeight: 700 }}>{user.fullName}</span>
+      <div className="kube-sidebar__footer">
+        <div className="kube-sidebar__user">
+          <span className="kube-sidebar__user-name">{user.fullName}</span>
           <Badge tone={user.role === 'admin' ? 'success' : 'neutral'}>
             {user.role === 'admin' ? 'مدیر' : 'انباردار'}
           </Badge>

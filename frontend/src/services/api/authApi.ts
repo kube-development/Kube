@@ -14,17 +14,33 @@ export interface LoginResult {
   user: AuthUser;
 }
 
+interface BackendUserShape {
+  id?: string | number;
+  username?: string;
+  fullName?: string;
+  full_name?: string;
+  name?: string;
+  role?: string;
+}
+
+interface BackendLoginShape extends BackendUserShape {
+  token?: string;
+  accessToken?: string;
+  user?: BackendUserShape;
+  data?: BackendLoginShape;
+}
+
 export async function loginRequest(username: string, password: string): Promise<LoginResult> {
-  const raw = await apiRequest<Record<string, any>>('/api/auth/login', {
+  const raw = await apiRequest<BackendLoginShape>('/api/auth/login', {
     method: 'POST',
     body: JSON.stringify({ username, password }),
     attachAuth: false,
   });
 
   // سازگار با ساختارهای رایج پاسخ بک‌اند (مستقیم یا داخل کلید data)
-  const payload = raw?.data ?? raw;
-  const token: string = payload?.token ?? payload?.accessToken ?? '';
-  const rawUser = payload?.user ?? payload;
+  const payload: BackendLoginShape = raw?.data ?? raw;
+  const token = payload?.token ?? payload?.accessToken ?? '';
+  const rawUser: BackendUserShape = payload?.user ?? payload;
   const rawRole = String(rawUser?.role || '').trim().toLowerCase();
   const role: UserRole = rawRole === 'admin' ? 'admin' : 'clerk';
 

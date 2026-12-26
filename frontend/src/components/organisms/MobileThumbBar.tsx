@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { ArrowDownToLine, ArrowUpFromLine, Clock, LayoutGrid, Package } from 'lucide-react';
 import { NAV_ITEMS } from '../../config/navigation';
 import type { NavIconName } from '../../config/navigation';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
 
 function renderIcon(name: NavIconName) {
   switch (name) {

@@ -1,75 +1,44 @@
-# React + TypeScript + Vite
+<div dir="rtl" align="right">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# فرانت‌اند کیوب (<span dir="ltr">Kube Frontend</span>)
 
-Currently, two official plugins are available:
+رابط کاربری واکنش‌گرا (**Mobile-First / RTL**) سامانه مدیریت و رهگیری انبار لوازم خانگی کیوب، ساخته‌شده با React، TypeScript و Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## پیش‌نیازها
 
-## React Compiler
+- `Node.js` (نسخه سازگار با Vite) و `npm`
+- در حال اجرا بودن سرور بک‌اند کیوب روی آدرس `http://localhost:5000` (پوشه `backend/`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## تنظیمات محیطی (`VITE_API_BASE_URL`) و پروکسی `/api`
 
-## Expanding the ESLint configuration
+یک فایل `.env` از روی `.env.example` در پوشه `frontend/` بسازید:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```env
+VITE_API_BASE_URL=http://localhost:5000
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+- اگر `VITE_API_BASE_URL` مقداردهی شود، درخواست‌های `apiClient` مستقیماً به همان آدرس ارسال می‌شوند.
+- اگر این متغیر خالی گذاشته شود یا تنظیم نشود، درخواست‌ها به مسیر نسبی `/api` ارسال می‌شوند و در محیط توسعه (`npm run dev`) پروکسی تعریف‌شده در `vite.config.ts` آن‌ها را به `http://localhost:5000` هدایت می‌کند.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## نصب و دستورات اجرایی
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install      # نصب وابستگی‌ها
+npm run dev      # اجرای سرور توسعه روی http://localhost:5173
+npm run lint     # بررسی کد با ESLint
+npm run build    # بررسی تایپ‌ها (tsc -b) و ساخت خروجی تولید در dist/
+npm run preview  # پیش‌نمایش خروجی build
 ```
+
+## حساب‌های کاربری تست
+
+بک‌اند به‌صورت پیش‌فرض هنگام راه‌اندازی اولیه دو حساب تست ایجاد می‌کند:
+
+| نقش | نام کاربری | رمز عبور پیش‌فرض | سطح دسترسی |
+| :--- | :--- | :--- | :--- |
+| مدیر انبار (`ADMIN`) | `admin` | `admin123` | دسترسی کامل از جمله مدیریت کاتالوگ کالاها (`/catalog`) |
+| انباردار (`CLERK`) | `clerk` | `clerk123` | دسترسی به موجودی، ورود، خروج و تاریخچه (عدم دسترسی به `/catalog`) |
+
+> رمزهای پیش‌فرض در بک‌اند از طریق متغیرهای محیطی `SEED_ADMIN_PASSWORD` و `SEED_CLERK_PASSWORD` قابل تغییر هستند.
+
+</div>

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { AlertTriangle } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 import { ApiError } from '../services/api/apiClient';
+import { ApiAlert } from '../components/molecules/ApiAlert';
 import { BrandHeader } from '../components/molecules/BrandHeader';
 import { InputField } from '../components/atoms/InputField';
 import { Button } from '../components/atoms/Button';
@@ -77,10 +77,7 @@ export function LoginPage() {
           </div>
 
           {formState === 'corrupt' && errorMessage && (
-            <div className="kube-alert kube-alert--error" role="alert">
-              <AlertTriangle size={20} style={{ flexShrink: 0 }} />
-              <span>{errorMessage}</span>
-            </div>
+            <ApiAlert tone="error" message={errorMessage} />
           )}
 
           <form className="kube-form" onSubmit={(e) => void handleSubmit(e)} noValidate>

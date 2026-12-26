@@ -310,8 +310,31 @@ input, button, select, textarea {
   .kube-shell__content {
     padding: var(--space-32);
   }
+  .kube-sidebar__brand-title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .kube-sidebar__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--border-default);
+  }
+  .kube-sidebar__user {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .kube-sidebar__user-name {
+    font-size: 14px;
+    font-weight: 700;
+  }
   .kube-thumb-bar {
     display: none; /* Hidden on Desktop */
+  }
+  .kube-mobile-only {
+    display: none;
   }
 }
 
@@ -323,6 +346,46 @@ input, button, select, textarea {
   box-shadow: var(--shadow-card);
   padding: var(--space-24);
 }
+.kube-card__title {
+  font-size: 20px;
+  font-weight: 700;
+}
+.kube-card__text {
+  color: var(--text-secondary);
+  font-size: 16px;
+  max-width: 68ch;
+}
+.kube-card__meta {
+  color: var(--text-secondary);
+  font-size: 14px;
+  max-width: 68ch;
+}
+.kube-placeholder-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.kube-placeholder-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+.kube-forbidden-card {
+  max-width: 520px;
+  margin: var(--space-32) auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  align-items: flex-start;
+}
+.kube-forbidden-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--status-error-text);
+}
 .kube-alert {
   padding: var(--space-16);
   border-radius: var(--radius-control);
@@ -332,10 +395,28 @@ input, button, select, textarea {
   align-items: center;
   gap: var(--space-8);
 }
+.kube-alert__icon {
+  flex-shrink: 0;
+}
 .kube-alert--error {
   background-color: var(--status-error-bg);
   color: var(--status-error-text);
   border: 1px solid var(--status-error-text);
+}
+.kube-alert--success {
+  background-color: var(--status-success-bg);
+  color: var(--status-success-text);
+  border: 1px solid var(--status-success-text);
+}
+.kube-alert--warning {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning-text);
+  border: 1px solid var(--status-warning-text);
+}
+.kube-alert--info {
+  background-color: var(--brand-soft);
+  color: var(--brand-accent);
+  border: 1px solid var(--brand-accent);
 }
 .kube-login-page {
   min-height: 100vh;

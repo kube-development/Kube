@@ -12,7 +12,10 @@ export function WarehouseAppShell() {
     <div className="kube-shell">
       <DesktopSidebar />
       <div className="kube-shell__main">
-        <BrandHeader pageTitle={currentNav?.pageTitle || 'سامانه مدیریت انبار کیوب'} />
+        <BrandHeader
+          pageTitle={currentNav?.pageTitle || 'سامانه مدیریت انبار کیوب'}
+          isShellHeader
+        />
         <main className="kube-shell__content">
           <Outlet />
         </main>

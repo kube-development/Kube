@@ -14,15 +14,15 @@ export function PlaceholderPage({
   accent = 'neutral',
 }: PlaceholderPageProps) {
   return (
-    <section className="kube-card" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-        <h1 style={{ fontSize: '20px', fontWeight: 700 }}>{title}</h1>
+    <section className="kube-card kube-placeholder-card">
+      <div className="kube-placeholder-card__header">
+        <h1 className="kube-card__title">{title}</h1>
         <Badge tone={accent}>
           <span className="mono-ltr">{storyCode}</span>
         </Badge>
       </div>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '16px' }}>{description}</p>
-      <p style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
+      <p className="kube-card__text">{description}</p>
+      <p className="kube-card__meta">
         دامنه فعال: انبار لوازم خانگی آقای ارشدی (اقلامی مانند یخچال سایدبای‌ساید اسنوا، ماشین لباسشویی پاکشوما و اجاق گاز اخوان).
       </p>
     </section>

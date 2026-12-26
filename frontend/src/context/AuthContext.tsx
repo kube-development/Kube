@@ -1,17 +1,10 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { tokenStorage } from '../services/api/apiClient';
 import { loginRequest, logoutRequest } from '../services/api/authApi';
 import type { AuthUser } from '../services/api/authApi';
+import { AuthContext } from './authContextStore';
 
-interface AuthContextValue {
-  user: AuthUser | null;
-  isAuthenticated: boolean;
-  login: (username: string, password: string) => Promise<void>;
-  logout: () => Promise<void>;
-}
-
-const AuthContext = createContext<AuthContextValue | null>(null);
 const USER_KEY = 'kube_auth_user';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -60,10 +53,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used inside AuthProvider');
-  return ctx;
 }
