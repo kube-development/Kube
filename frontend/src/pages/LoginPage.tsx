@@ -88,6 +88,7 @@ export function LoginPage() {
               autoComplete="username"
               placeholder="نام کاربری خود را وارد کنید"
               isMono
+              className="kube-field__input--rtl-placeholder"
               value={username}
               disabled={isLocked}
               onChange={(e) => handleFieldChange(setUsername)(e.target.value)}
@@ -100,6 +101,7 @@ export function LoginPage() {
               autoComplete="current-password"
               placeholder="رمز عبور را وارد کنید"
               isMono
+              className="kube-field__input--rtl-placeholder"
               value={password}
               disabled={isLocked}
               onChange={(e) => handleFieldChange(setPassword)(e.target.value)}

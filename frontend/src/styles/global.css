@@ -29,6 +29,13 @@ input, button, select, textarea {
   text-align: left;
 }
 
+.kube-field__input--rtl-placeholder::placeholder {
+  font-family: var(--font-sans);
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+
 .mono-14 {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -795,8 +802,8 @@ input, button, select, textarea {
   background-color: var(--bg-page);
 }
 .kube-table__product-name {
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 700;
   color: var(--text-primary);
 }
