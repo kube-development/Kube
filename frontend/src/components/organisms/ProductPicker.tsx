@@ -76,6 +76,7 @@ export function ProductPicker({
   }, [effectiveKey, debouncedSearch]);
 
   const isLoading = completedQueryKey !== effectiveKey;
+  const isDebouncing = searchInput.trim() !== debouncedSearch;
   const activeError = loadError?.key === effectiveKey ? loadError.message : '';
   const showList = !selectedProduct || isChanging;
 
@@ -159,7 +160,10 @@ export function ProductPicker({
               <button
                 type="button"
                 className="kube-search-field__clear"
-                onClick={() => setSearchInput('')}
+                onClick={() => {
+                  setSearchInput('');
+                  setDebouncedSearch('');
+                }}
                 disabled={disabled}
                 aria-label="پاک کردن عبارت جستجوی کالا"
               >
@@ -205,7 +209,7 @@ export function ProductPicker({
                 <span>تلاش مجدد</span>
               </Button>
             </div>
-          ) : isLoading ? (
+          ) : isLoading || isDebouncing ? (
             <div className="kube-picker__loading" role="status" aria-label="در حال دریافت کاتالوگ">
               <div className="kube-skeleton kube-skeleton--picker-item" />
               <div className="kube-skeleton kube-skeleton--picker-item" />
@@ -215,7 +219,7 @@ export function ProductPicker({
             <div className="kube-picker__empty">
               <Package size={24} aria-hidden="true" />
               <span>
-                {searchInput.trim()
+                {debouncedSearch
                   ? 'کالایی مطابق با عبارت جستجو پیدا نشد.'
                   : 'هنوز کالایی در کاتالوگ ثبت نشده است. ابتدا مدیر انبار باید کالا را ثبت کند.'}
               </span>

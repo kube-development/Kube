@@ -24,6 +24,11 @@ export function Modal({
 }: ModalProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -40,7 +45,7 @@ export function Modal({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !closeDisabled) {
-        onClose();
+        onCloseRef.current();
       }
     };
 
@@ -50,7 +55,7 @@ export function Modal({
       document.body.style.overflow = prevOverflow;
       previouslyFocused?.focus();
     };
-  }, [isOpen, closeDisabled, onClose]);
+  }, [isOpen, closeDisabled]);
 
   if (!isOpen) return null;
 
