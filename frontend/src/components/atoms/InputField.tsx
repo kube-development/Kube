@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from 'react';
+import type { InputHTMLAttributes, Ref } from 'react';
 import { AlertCircle } from 'lucide-react';
 
 interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -7,6 +7,7 @@ interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   error?: string;
   helperText?: string;
   isMono?: boolean;
+  ref?: Ref<HTMLInputElement>;
 }
 
 export function InputField({
@@ -16,6 +17,7 @@ export function InputField({
   helperText,
   isMono = false,
   className = '',
+  ref,
   ...rest
 }: InputFieldProps) {
   const inputClasses = [
@@ -32,7 +34,13 @@ export function InputField({
       <label htmlFor={id} className="kube-field__label">
         {label}
       </label>
-      <input id={id} className={inputClasses} aria-invalid={Boolean(error)} {...rest} />
+      <input
+        ref={ref}
+        id={id}
+        className={inputClasses}
+        aria-invalid={Boolean(error)}
+        {...rest}
+      />
       {error ? (
         <span className="kube-field__error" role="alert">
           <AlertCircle size={16} aria-hidden="true" />

@@ -22,6 +22,7 @@ input, button, select, textarea {
 
 .mono-ltr {
   font-family: var(--font-mono);
+  line-height: 24px;
   font-weight: 500;
   direction: ltr;
   unicode-bidi: isolate;
@@ -106,6 +107,18 @@ input, button, select, textarea {
 }
 .kube-btn--danger:hover:not(:disabled) {
   opacity: 0.9;
+}
+
+.kube-btn--success {
+  background-color: var(--status-success-text);
+  color: var(--bg-card);
+  border-color: var(--status-success-text);
+}
+[data-theme='dark'] .kube-btn--success {
+  color: var(--bg-page);
+}
+.kube-btn--success:hover:not(:disabled) {
+  opacity: 0.92;
 }
 
 .kube-field {
@@ -202,8 +215,10 @@ input, button, select, textarea {
   padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-control);
   font-size: 12px;
-  font-weight: 500;
   line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .kube-badge--success { background: var(--status-success-bg); color: var(--status-success-text); }
 .kube-badge--warning { background: var(--status-warning-bg); color: var(--status-warning-text); }
@@ -215,10 +230,11 @@ input, button, select, textarea {
   position: sticky;
   top: 0;
   z-index: 30;
-  height: 64px;
+  min-height: 64px;
+  height: auto;
   background-color: var(--bg-card);
   border-bottom: 1px solid var(--border-default);
-  padding: 0 var(--space-16);
+  padding: var(--space-8) var(--space-16);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -228,6 +244,10 @@ input, button, select, textarea {
   display: flex;
   align-items: center;
   gap: var(--space-8);
+  min-width: 0;
+}
+.kube-header__text {
+  min-width: 0;
 }
 .kube-header__logo-box {
   width: 40px;
@@ -243,19 +263,28 @@ input, button, select, textarea {
 }
 .kube-header__title {
   font-size: 16px;
+  line-height: 24px;
   font-weight: 700;
   color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .kube-header__subtitle {
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 .kube-header__actions {
   display: flex;
   align-items: center;
   gap: var(--space-8);
+  flex-shrink: 0;
+}
+.kube-desktop-only {
+  display: none;
 }
 
 /* ================= ORGANISMS: SIDEBAR & MOBILE THUMB BAR ================= */
@@ -369,6 +398,7 @@ input, button, select, textarea {
     flex-direction: column;
   }
   .kube-header {
+    height: 64px;
     padding: 0 var(--space-32);
   }
   .kube-shell__content {
@@ -399,6 +429,9 @@ input, button, select, textarea {
   }
   .kube-mobile-only {
     display: none;
+  }
+  .kube-desktop-only {
+    display: inline;
   }
 }
 
@@ -1050,5 +1083,374 @@ input, button, select, textarea {
     display: block;
     padding: 0;
     overflow: hidden;
+  }
+}
+
+/* ================= INBOUND PAGE (UI04 — status/success) ================= */
+.kube-inbound-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-bottom: 136px; /* Space for sticky thumb-zone bar above MobileThumbBar */
+}
+.kube-inbound-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-color: var(--status-success-text);
+  border-inline-start-width: 4px;
+  background-color: var(--status-success-bg);
+}
+.kube-inbound-hero__main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+.kube-inbound-hero__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-card);
+  color: var(--status-success-text);
+  border: 1px solid var(--status-success-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.kube-inbound-hero .kube-card__title {
+  color: var(--status-success-text);
+}
+.kube-inbound-hero .kube-card__meta {
+  color: var(--text-primary);
+  margin-top: var(--space-4);
+}
+.kube-inbound-hero .kube-badge--success {
+  background-color: var(--bg-card);
+  border: 1px solid var(--status-success-text);
+}
+.kube-inbound-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-top: 3px solid var(--status-success-text);
+}
+.kube-inbound-divider {
+  height: 1px;
+  background-color: var(--border-default);
+}
+
+/* Searchable Product Picker */
+.kube-picker__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+.kube-picker__change-btn {
+  padding: 0 var(--space-16);
+}
+.kube-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-page);
+}
+.kube-picker--error {
+  border-color: var(--status-error-text);
+  box-shadow: var(--error-ring);
+}
+.kube-picker__cancel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.kube-picker__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-height: 280px;
+  overflow-y: auto;
+}
+.kube-picker__option {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  text-align: right;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.kube-picker__option:hover:not(:disabled) {
+  border-color: var(--status-success-text);
+  background-color: var(--status-success-bg);
+}
+.kube-picker__option:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.kube-picker__option:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.kube-picker__option--selected {
+  border-color: var(--status-success-text);
+  background-color: var(--status-success-bg);
+}
+.kube-picker__option-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.kube-picker__option-name {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.kube-picker__option-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+.kube-picker-selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--status-success-text);
+  background-color: var(--status-success-bg);
+}
+.kube-picker-selected__main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.kube-picker-selected__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  background-color: var(--status-success-text);
+  color: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+[data-theme='dark'] .kube-picker-selected__icon {
+  color: var(--bg-page);
+}
+.kube-picker-selected__text {
+  min-width: 0;
+}
+.kube-picker-selected__name {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.kube-picker-selected__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary);
+}
+.kube-picker__loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.kube-skeleton--picker-item {
+  height: 64px;
+  width: 100%;
+}
+.kube-picker__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--space-24) var(--space-16);
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+}
+.kube-picker__error-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+/* Sticky Thumb-Zone Action Bar on Mobile */
+.kube-inbound-actions {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 72px; /* Right above MobileThumbBar */
+  z-index: 35;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card);
+}
+.kube-inbound-actions__scan,
+.kube-inbound-actions__submit {
+  width: 100%;
+}
+
+/* Inbound Receipt Card */
+.kube-receipt-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  border-color: var(--status-success-text);
+  border-top-width: 4px;
+}
+.kube-receipt-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+.kube-receipt-card__title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+.kube-receipt-card__icon {
+  color: var(--status-success-text);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.kube-receipt-card__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+.kube-receipt-card__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-16);
+  border-radius: var(--radius-control);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+}
+.kube-receipt-card__item dt {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.kube-receipt-card__item dd {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.kube-receipt-card__item--highlight {
+  background-color: var(--status-success-bg);
+  border-color: var(--status-success-text);
+}
+.kube-receipt-card__stock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--status-success-text);
+}
+.kube-receipt-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--border-default);
+}
+.kube-receipt-card__tx {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary);
+}
+.kube-receipt-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .kube-receipt-card__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kube-receipt-card__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kube-inbound-page {
+    gap: var(--space-24);
+    padding-bottom: 0;
+  }
+  .kube-inbound-hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-24);
+  }
+  .kube-inbound-form {
+    padding: var(--space-24);
+    gap: var(--space-24);
+  }
+  .kube-inbound-actions {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-16) 0 0;
+    border-top: 1px solid var(--border-default);
+    background-color: transparent;
+    box-shadow: none;
+  }
+  .kube-inbound-actions__scan,
+  .kube-inbound-actions__submit {
+    width: auto;
+  }
+  .kube-receipt-card__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kube-receipt-card__footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 }

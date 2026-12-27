@@ -14,6 +14,7 @@ export function WarehouseAppShell() {
       <div className="kube-shell__main">
         <BrandHeader
           pageTitle={currentNav?.pageTitle || 'سامانه مدیریت انبار کیوب'}
+          mobilePageTitle={currentNav?.mobilePageTitle || 'انبار کیوب'}
           isShellHeader
         />
         <main className="kube-shell__content">

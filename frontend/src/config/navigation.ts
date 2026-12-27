@@ -8,6 +8,7 @@ export interface NavItemConfig {
   desktopLabel: string;
   mobileLabel: string;
   pageTitle: string;
+  mobilePageTitle: string;
   roles: UserRole[];
 }
 
@@ -18,6 +19,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
     desktopLabel: 'داشبورد و موجودی',
     mobileLabel: 'موجودی',
     pageTitle: 'داشبورد و موجودی لحظه‌ای',
+    mobilePageTitle: 'موجودی انبار',
     roles: ['admin', 'clerk'],
   },
   {
@@ -26,6 +28,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
     desktopLabel: 'ثبت ورود کالا',
     mobileLabel: 'ورود',
     pageTitle: 'ثبت بارنامه و ورود کالا',
+    mobilePageTitle: 'ورود کالا',
     roles: ['admin', 'clerk'],
   },
   {
@@ -34,6 +37,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
     desktopLabel: 'ثبت خروج کالا',
     mobileLabel: 'خروج',
     pageTitle: 'ثبت حواله و خروج کالا',
+    mobilePageTitle: 'خروج کالا',
     roles: ['admin', 'clerk'],
   },
   {
@@ -42,6 +46,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
     desktopLabel: 'تاریخچه و رهگیری',
     mobileLabel: 'تاریخچه',
     pageTitle: 'تاریخچه تراکنش‌ها و رهگیری',
+    mobilePageTitle: 'تاریخچه',
     roles: ['admin', 'clerk'],
   },
   {
@@ -50,6 +55,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
     desktopLabel: 'مدیریت کالاها',
     mobileLabel: 'کالاها',
     pageTitle: 'مدیریت کاتالوگ لوازم خانگی',
+    mobilePageTitle: 'کاتالوگ کالا',
     roles: ['admin'], // فقط مدیر به کاتالوگ دسترسی دارد
   },
 ];
