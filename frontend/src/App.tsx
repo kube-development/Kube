@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { WarehouseAppShell } from './components/templates/WarehouseAppShell';
 import { CatalogAdminPage } from './pages/CatalogAdminPage';
+import { InboundPage } from './pages/InboundPage';
 import { LoginPage } from './pages/LoginPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
@@ -35,14 +36,7 @@ export function App() {
               />
               <Route
                 path="inbound"
-                element={
-                  <PlaceholderPage
-                    title="ثبت بارنامه و ورود کالا"
-                    storyCode="US-03"
-                    accent="success"
-                    description="فرم ورود کالا با دو شناسه یکتا (شماره سریال و کد رهگیری) در تسک US-03 به POST /api/inbound متصل می‌شود."
-                  />
-                }
+                element={<InboundPage />}
               />
               <Route
                 path="outbound"
