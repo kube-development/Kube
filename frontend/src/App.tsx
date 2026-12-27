@@ -6,6 +6,7 @@ import { WarehouseAppShell } from './components/templates/WarehouseAppShell';
 import { CatalogAdminPage } from './pages/CatalogAdminPage';
 import { InboundPage } from './pages/InboundPage';
 import { LoginPage } from './pages/LoginPage';
+import { OutboundPage } from './pages/OutboundPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
 export function App() {
@@ -40,14 +41,7 @@ export function App() {
               />
               <Route
                 path="outbound"
-                element={
-                  <PlaceholderPage
-                    title="ثبت حواله و خروج کالا"
-                    storyCode="US-04"
-                    accent="warning"
-                    description="فرم خروج کالا با تطبیق دو شناسه یکتا در تسک US-04 به POST /api/outbound متصل می‌شود."
-                  />
-                }
+                element={<OutboundPage />}
               />
               <Route
                 path="history"

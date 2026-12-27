@@ -4,6 +4,7 @@ export type ApiAlertTone = 'error' | 'success' | 'warning' | 'info';
 
 interface ApiAlertProps {
   tone: ApiAlertTone;
+  title?: string;
   message: string;
   onClose?: () => void;
 }
@@ -20,13 +21,16 @@ function renderIcon(tone: ApiAlertTone) {
   }
 }
 
-export function ApiAlert({ tone, message, onClose }: ApiAlertProps) {
+export function ApiAlert({ tone, title, message, onClose }: ApiAlertProps) {
   const role = tone === 'error' || tone === 'warning' ? 'alert' : 'status';
 
   return (
     <div className={`kube-alert kube-alert--${tone}`} role={role}>
       {renderIcon(tone)}
-      <span className="kube-alert__message">{message}</span>
+      <div className="kube-alert__message">
+        {title && <strong className="kube-alert__title">{title}</strong>}
+        <span>{message}</span>
+      </div>
       {onClose && (
         <button
           type="button"
