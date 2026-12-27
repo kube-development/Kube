@@ -6,12 +6,14 @@ import { Button } from '../atoms/Button';
 
 interface BrandHeaderProps {
   pageTitle?: string;
+  mobilePageTitle?: string;
   showUserControls?: boolean;
   isShellHeader?: boolean;
 }
 
 export function BrandHeader({
   pageTitle,
+  mobilePageTitle,
   showUserControls = true,
   isShellHeader = false,
 }: BrandHeaderProps) {
@@ -28,9 +30,20 @@ export function BrandHeader({
         >
           <Box size={22} />
         </div>
-        <div>
+        <div className="kube-header__text">
           <div className="kube-header__title">
-            {pageTitle ? pageTitle : <>کیوب | <span className="mono-ltr">Kube</span></>}
+            {pageTitle ? (
+              mobilePageTitle ? (
+                <>
+                  <span className="kube-desktop-only">{pageTitle}</span>
+                  <span className="kube-mobile-only">{mobilePageTitle}</span>
+                </>
+              ) : (
+                pageTitle
+              )
+            ) : (
+              <>کیوب | <span className="mono-ltr">Kube</span></>
+            )}
           </div>
           {pageTitle && (
             <div className={isShellHeader ? 'kube-header__subtitle kube-mobile-only' : 'kube-header__subtitle'}>

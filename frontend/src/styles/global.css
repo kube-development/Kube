@@ -244,6 +244,10 @@ input, button, select, textarea {
   display: flex;
   align-items: center;
   gap: var(--space-8);
+  min-width: 0;
+}
+.kube-header__text {
+  min-width: 0;
 }
 .kube-header__logo-box {
   width: 40px;
@@ -259,19 +263,28 @@ input, button, select, textarea {
 }
 .kube-header__title {
   font-size: 16px;
+  line-height: 24px;
   font-weight: 700;
   color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .kube-header__subtitle {
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 .kube-header__actions {
   display: flex;
   align-items: center;
   gap: var(--space-8);
+  flex-shrink: 0;
+}
+.kube-desktop-only {
+  display: none;
 }
 
 /* ================= ORGANISMS: SIDEBAR & MOBILE THUMB BAR ================= */
@@ -385,6 +398,7 @@ input, button, select, textarea {
     flex-direction: column;
   }
   .kube-header {
+    height: 64px;
     padding: 0 var(--space-32);
   }
   .kube-shell__content {
@@ -415,6 +429,9 @@ input, button, select, textarea {
   }
   .kube-mobile-only {
     display: none;
+  }
+  .kube-desktop-only {
+    display: inline;
   }
 }
 
