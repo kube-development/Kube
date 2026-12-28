@@ -5,9 +5,9 @@ import { ProtectedRoute } from './routes/ProtectedRoute';
 import { WarehouseAppShell } from './components/templates/WarehouseAppShell';
 import { CatalogAdminPage } from './pages/CatalogAdminPage';
 import { InboundPage } from './pages/InboundPage';
+import { InventoryLogsPage } from './pages/InventoryLogsPage';
 import { LoginPage } from './pages/LoginPage';
 import { OutboundPage } from './pages/OutboundPage';
-import { PlaceholderPage } from './pages/PlaceholderPage';
 
 export function App() {
   return (
@@ -27,13 +27,7 @@ export function App() {
             >
               <Route
                 index
-                element={
-                  <PlaceholderPage
-                    title="داشبورد و موجودی لحظه‌ای"
-                    storyCode="US-05"
-                    description="اتصال احراز هویت و App Shell با موفقیت انجام شد. لیست موجودی زنده در تسک US-05 پیاده‌سازی می‌شود."
-                  />
-                }
+                element={<InventoryLogsPage key="summary" defaultTab="summary" />}
               />
               <Route
                 path="inbound"
@@ -45,13 +39,7 @@ export function App() {
               />
               <Route
                 path="history"
-                element={
-                  <PlaceholderPage
-                    title="تاریخچه تراکنش‌ها و رهگیری"
-                    storyCode="US-05"
-                    description="جستجو و صفحه‌بندی تاریخچه ورود و خروج کالاها در تسک US-05 پیاده‌سازی می‌شود."
-                  />
-                }
+                element={<InventoryLogsPage key="transactions" defaultTab="transactions" />}
               />
               <Route
                 path="catalog"
