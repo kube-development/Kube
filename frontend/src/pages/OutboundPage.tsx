@@ -8,6 +8,8 @@ import { Badge } from '../components/atoms/Badge';
 import { Button } from '../components/atoms/Button';
 import { InputField } from '../components/atoms/InputField';
 import { ApiAlert } from '../components/molecules/ApiAlert';
+import { OcrScanModal } from '../components/organisms/OcrScanModal';
+import type { OcrReviewPayload } from '../components/organisms/OcrScanModal';
 import { OutboundReceiptCard } from '../components/organisms/OutboundReceiptCard';
 
 type OutboundFormState = 'entering' | 'submitting' | 'corrupt' | 'success';
@@ -44,7 +46,7 @@ export function OutboundPage() {
   const [errorStatus, setErrorStatus] = useState<number | null>(null);
   const [errorTitle, setErrorTitle] = useState<string | undefined>(undefined);
   const [errorMessage, setErrorMessage] = useState('');
-  const [showScanInfo, setShowScanInfo] = useState(false);
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
 
   const [lastResult, setLastResult] = useState<{
     message: string;
@@ -80,6 +82,21 @@ export function OutboundPage() {
     }
   };
 
+  const handleApplyOcrResult = (data: OcrReviewPayload) => {
+    if (data.documentNumber) {
+      setVoucherNumber(data.documentNumber);
+      clearFieldError('voucher_number');
+    }
+    if (data.trackingCode) {
+      setTrackingCode(data.trackingCode);
+      clearFieldError('tracking_code');
+    }
+    if (data.serialNumber) {
+      setSerialNumber(data.serialNumber);
+      clearFieldError('serial_number');
+    }
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (isLocked) return;
@@ -112,7 +129,7 @@ export function OutboundPage() {
     setErrorStatus(null);
     setErrorTitle(undefined);
     setErrorMessage('');
-    setShowScanInfo(false);
+    setIsScannerOpen(false);
 
     try {
       const result = await registerOutbound({
@@ -214,14 +231,6 @@ export function OutboundPage() {
           onSubmit={(e) => void handleSubmit(e)}
           noValidate
         >
-          {showScanInfo && (
-            <ApiAlert
-              tone="info"
-              message="قابلیت اسکن حواله/لیبل با دوربین و استخراج متن (Tesseract.js) در گام ۶ (US-06) به این دکمه متصل می‌شود. هم‌اکنون می‌توانید اطلاعات را به‌صورت دستی ثبت کنید."
-              onClose={() => setShowScanInfo(false)}
-            />
-          )}
-
           {formState === 'corrupt' && errorMessage && (
             <ApiAlert tone="error" title={errorTitle} message={errorMessage} />
           )}
@@ -327,7 +336,7 @@ export function OutboundPage() {
               type="button"
               variant="secondary"
               disabled={isLocked}
-              onClick={() => setShowScanInfo(true)}
+              onClick={() => setIsScannerOpen(true)}
               className="kube-outbound-actions__scan"
             >
               <Camera size={20} aria-hidden="true" />
@@ -346,6 +355,15 @@ export function OutboundPage() {
             </Button>
           </div>
         </form>
+      )}
+
+      {isScannerOpen && (
+        <OcrScanModal
+          isOpen={isScannerOpen}
+          documentType="OUTBOUND"
+          onClose={() => setIsScannerOpen(false)}
+          onApply={handleApplyOcrResult}
+        />
       )}
     </div>
   );

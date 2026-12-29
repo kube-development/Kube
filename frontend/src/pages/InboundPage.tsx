@@ -10,6 +10,8 @@ import { Button } from '../components/atoms/Button';
 import { InputField } from '../components/atoms/InputField';
 import { ApiAlert } from '../components/molecules/ApiAlert';
 import { InboundReceiptCard } from '../components/organisms/InboundReceiptCard';
+import { OcrScanModal } from '../components/organisms/OcrScanModal';
+import type { OcrReviewPayload } from '../components/organisms/OcrScanModal';
 import { ProductPicker } from '../components/organisms/ProductPicker';
 
 type InboundFormState = 'entering' | 'submitting' | 'corrupt' | 'success';
@@ -33,7 +35,7 @@ export function InboundPage() {
   const [formState, setFormState] = useState<InboundFormState>('entering');
   const [fieldErrors, setFieldErrors] = useState<InboundFieldErrors>({});
   const [errorMessage, setErrorMessage] = useState('');
-  const [showScanInfo, setShowScanInfo] = useState(false);
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
 
   const [lastResult, setLastResult] = useState<{
     message: string;
@@ -66,7 +68,23 @@ export function InboundPage() {
   };
 
   const handleScanClick = () => {
-    setShowScanInfo(true);
+    if (isLocked) return;
+    setIsScannerOpen(true);
+  };
+
+  const handleApplyOcrResult = (data: OcrReviewPayload) => {
+    if (data.documentNumber) {
+      setWaybillNumber(data.documentNumber);
+      clearFieldError('waybill_number');
+    }
+    if (data.trackingCode) {
+      setTrackingCode(data.trackingCode);
+      clearFieldError('tracking_code');
+    }
+    if (data.serialNumber) {
+      setSerialNumber(data.serialNumber);
+      clearFieldError('serial_number');
+    }
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -99,7 +117,7 @@ export function InboundPage() {
     setFormState('submitting');
     setErrorMessage('');
     setFieldErrors({});
-    setShowScanInfo(false);
+    setIsScannerOpen(false);
 
     try {
       const result = await registerInbound({
@@ -204,14 +222,6 @@ export function InboundPage() {
           onSubmit={(e) => void handleSubmit(e)}
           noValidate
         >
-          {showScanInfo && (
-            <ApiAlert
-              tone="info"
-              message="قابلیت اسکن بارنامه با دوربین و استخراج متن (Tesseract.js) در گام ۶ (US-06) به این دکمه متصل می‌شود. هم‌اکنون می‌توانید اطلاعات را به‌صورت دستی ثبت کنید."
-              onClose={() => setShowScanInfo(false)}
-            />
-          )}
-
           {formState === 'corrupt' && errorMessage && (
             <ApiAlert tone="error" message={errorMessage} />
           )}
@@ -326,6 +336,15 @@ export function InboundPage() {
             </Button>
           </div>
         </form>
+      )}
+
+      {isScannerOpen && (
+        <OcrScanModal
+          isOpen={isScannerOpen}
+          documentType="INBOUND"
+          onClose={() => setIsScannerOpen(false)}
+          onApply={handleApplyOcrResult}
+        />
       )}
     </div>
   );
