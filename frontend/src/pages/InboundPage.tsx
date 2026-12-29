@@ -321,14 +321,15 @@ export function InboundPage() {
               className="kube-inbound-actions__scan"
             >
               <Camera size={20} aria-hidden="true" />
-              <span>اسکن بارنامه با دوربین</span>
+              <span className="kube-desktop-only">اسکن بارنامه با دوربین</span>
+              <span className="kube-mobile-only">اسکن بارنامه</span>
             </Button>
 
             <Button
               type="submit"
               variant="success"
               isLoading={isLocked}
-              loadingText="در حال ثبت بارنامه..."
+              loadingText="در حال ثبت..."
               className="kube-inbound-actions__submit"
             >
               <CheckCircle2 size={20} aria-hidden="true" />

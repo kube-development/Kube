@@ -479,18 +479,6 @@ input, button, select, textarea {
   line-height: 22px;
   max-width: 68ch;
 }
-.kube-placeholder-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-}
-.kube-placeholder-card__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-8);
-  flex-wrap: wrap;
-}
 .kube-forbidden-card {
   max-width: 520px;
   margin: var(--space-32) auto;
@@ -1117,7 +1105,7 @@ input, button, select, textarea {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
-  padding-bottom: 136px; /* Space for sticky thumb-zone bar above MobileThumbBar */
+  padding-bottom: 72px; /* Space for compact single-row thumb-zone bar above MobileThumbBar */
 }
 .kube-inbound-hero {
   display: flex;
@@ -1340,7 +1328,7 @@ input, button, select, textarea {
   bottom: 72px; /* Right above MobileThumbBar */
   z-index: 35;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-8);
   padding: var(--space-8) var(--space-16);
   background-color: var(--bg-card);
@@ -1350,6 +1338,9 @@ input, button, select, textarea {
 .kube-inbound-actions__scan,
 .kube-inbound-actions__submit {
   width: 100%;
+  padding-inline: var(--space-8);
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 /* Inbound Receipt Card */
@@ -1470,6 +1461,8 @@ input, button, select, textarea {
   .kube-inbound-actions__scan,
   .kube-inbound-actions__submit {
     width: auto;
+    padding-inline: var(--space-24);
+    font-size: 16px;
   }
   .kube-receipt-card__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

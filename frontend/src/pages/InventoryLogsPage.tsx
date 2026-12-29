@@ -257,7 +257,7 @@ export function InventoryLogsPage({ defaultTab = 'summary' }: InventoryLogsPageP
               id="inventory-search"
               type="search"
               className="kube-field__input kube-search-field__input"
-              placeholder="جستجو بر اساس کد رهگیری، سریال، شماره سند، نام، برند، مدل یا رنگ..."
+              placeholder="جستجوی کد، سریال، سند یا کالا"
               aria-label="جستجوی موجودی، اقلام فیزیکی و تاریخچه تراکنش‌ها"
               value={searchInput}
               onChange={(e) => {
